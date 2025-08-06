@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+        <link rel="stylesheet" href="stylesheets/index.css">
+    </head>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 justify-content-center">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">Categories</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">Contact</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+    </nav>
+
+    <div class="form-container">
+        <form method="post" action="/signatures/create">
+          <h1>Move CptS 489 to Afternoon in Winter!</h1>
+          <div class="d-flex align-items-start">
+                <p class="flex-grow-1">
+                    The image you see on the right is a representation of our professor every morning, right before his much-needed 
+                    coffee that helps thaw him out a bit. Imagine having to wake up at 4 or 5 AM in the dead of winter just to 
+                    prepare for class. Technically, since the sun hasn’t even risen yet, can we really call 4 AM "morning"? 
+                    The frigid cold, combined with the mental fog of early hours, is an unfair battle both for students and 
+                    faculty alike. No one should have to endure sub-zero temperatures just to attend an 8 AM lecture. Morning 
+                    brain freeze inevitably leads to null pointer exceptions in our heads! For these reasons, we humbly request 
+                    the administration to consider shifting CPTS 489 to a more humane afternoon time slot.
+                </p>
+                <img src="images/image.jpg" alt="Petition Image" class="img-fluid" style="max-width: 200px; border-radius: 8px;">
+            </div>
+            <h2>Sign the petition</h2>
+        
+            <div class="mb-3">
+                <input type="text" name="name" required class="form-control" placeholder="Your Name">
+            </div>
+            <div class="mb-3">
+                <input type="email" name="email" required class="form-control" placeholder="Your Email">
+            </div>
+            <div class="mb-3">
+                <input type="text" name="city" required class="form-control" placeholder="City">
+            </div>
+            <div class="mb-3">
+                <input type="text" name="state" required class="form-control" placeholder="State">
+            </div>
+            <button type="submit" class="btn btn-primary w-100 mb-4">Sign Petition</button>
+        </form>
+
+        <h2>Signatures</h2>
+
+        <table class="table table-striped">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">City</th>
+                <th scope="col">State</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% signatures.forEach(signature => { %>
+                <tr>
+                    <td><%= signature.name %></td>
+                    <td><%= signature.city %></td>
+                    <td><%= signature.state %></td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+    </div>
+</html>

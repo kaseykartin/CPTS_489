@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="stylesheets/style.css">
+</head>
+
+<h1>ACME Software Solutions Survey</h1>
+<div>
+    <form action="/create" method="POST" ]>
+        <p><strong>First Name:</strong><input type="text" name="firstName" class="form-control" placeholder="First Name" required
+                minlength="5" maxlength="15"><br>
+
+        <p><strong>Last Name:</strong><input type="text" name="lastName" class="form-control" placeholder="Last Name" required minlength="5"
+                maxlength="15"><br>
+
+        <p><strong>Gender:</strong><select name="gender" class="form-control">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select><br>
+
+        <p><strong>Age:</strong><input type="number" name="age" class="form-control" placeholder="Age" required><br>
+
+        <p><strong>Programming Language of choice?:</strong><select name="programmingLanguage" class="form-control" id="programmingLanguage"
+                placeholder="Programming Language" required>
+                <option value="Python">Python</option>
+                <option value="Javascript">Javascript</option>
+                <option value="Java">Java</option>
+                <option value="C++">C++</option>
+                <option value="Other">Other</option>
+            </select><br>
+            <input type="text" name="otherProgrammingLanguage" id="otherProgrammingLanguage"
+                placeholder="Please explain..." style="display: none;"><br>
+
+        <p><strong>IDE of choice?:</strong><select name="IDE" id="IDE" class="form-control" placeholder="IDE">
+                <option value="VSCode">VSCode</option>
+                <option value="IntelliJ IDEA">IntelliJ IDEA</option>
+                <option value="Sublime Text">Sublime Text</option>
+                <option value="Other">Other</option>
+            </select><br>
+            <input type="text" name="otherIDE" id="otherIDE" placeholder="Please explain..." style="display: none;"><br>
+
+        <p><strong>Most frequently used framework?:</strong><select id="usedFramework" class="form-control" name="usedFramework"
+                placeholder="Framework of choice">
+                <option value="React">React</option>
+                <option value="Angular">Angular</option>
+                <option value="Django">Django</option>
+                <option value="Express">Express</option>
+                <option value="Other">Other</option>
+            </select><br>
+            <input type="text" name="otherFramework" id="otherFramework" placeholder="Please explain..."
+                style="display: none;"><br>
+        <p><strong>Version Control of Choice?:</strong><select name="versionControl" class="form-control" id="versionControl"
+                placeholder="Version Control of Choice?">
+                <option value="Git">Git</option>
+                <option value="SVN">SVN</option>
+                <option value="Mercurial">Mercurial</option>
+                <option value="Other">Other:</option>
+            </select><br>
+            <input type="text" name="otherVersionControl" id="otherVersionControl" placeholder="Please explain..."
+                style="display: none;"><br>
+            <button type="submit">Submit Survey</button>
+    </form>
+
+    <% if (errors.length> 0) { %>
+        <ul>
+            <% errors.forEach(error=> { %>
+                <li>
+                    <%= error.msg %>
+                </li>
+                <% }) %>
+        </ul>
+        <% } %>
+
+            <h2>Existing Surveys</h2>
+            <table class="table table-striped">
+                <tr>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Age</th>
+                    <th>Details</th>
+                </tr>
+                <% surveys.forEach(survey=> { %>
+                    <tr>
+                        <td>
+                            <%= survey.firstName %>
+                        </td>
+                        <td>
+                            <%= survey.lastName %>
+                        </td>
+                        <td>
+                            <%= survey.age %>
+                        </td>
+                        <td><a href="/detail/<%= survey.id %>">View</a></td>
+                    </tr>
+                    <% }) %>
+            </table>
+
+
+<script>
+    const programmingLanguageSelect = document.getElementById('programmingLanguage');
+    const otherProgrammingLanguageInput = document.getElementById('otherProgrammingLanguage');
+
+    programmingLanguageSelect.addEventListener('change', function () {
+        if (this.value === 'Other') {
+            otherProgrammingLanguageInput.style.display = 'block';
+        } else {
+            otherProgrammingLanguageInput.style.display = 'none';
+        }
+    });
+</script>
+
+<script>
+    const IDESelect = document.getElementById('IDE');
+    const otherIDEInput = document.getElementById('otherIDE');
+
+    IDESelect.addEventListener('change', function () {
+        if (this.value === 'Other') {
+            otherIDEInput.style.display = 'block';
+        } else {
+            otherIDEInput.style.display = 'none';
+        }
+    });
+</script>
+
+<script>
+    const frameworkSelect = document.getElementById('usedFramework');
+    const otherFrameworkInput = document.getElementById('otherFramework');
+
+    frameworkSelect.addEventListener('change', function () {
+        if (this.value === 'Other') {
+            otherFrameworkInput.style.display = 'block';
+        } else {
+            otherFrameworkInput.style.display = 'none';
+        }
+    });
+</script>
+
+<script>
+    const versionControlSelect = document.getElementById('versionControl');
+    const otherversionControlInput = document.getElementById('otherVersionControl');
+
+    versionControlSelect.addEventListener('change', function () {
+        if (this.value === 'Other') {
+            otherversionControlInput.style.display = 'block';
+        } else {
+            otherversionControlInput.style.display = 'none';
+        }
+    });
+</script>
+
+</div>
+
+</html>
